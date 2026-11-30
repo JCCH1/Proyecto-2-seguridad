@@ -1,14 +1,16 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:00FF9C&height=220&section=header&text=Proyecto%20Unidad%202&fontSize=48&fontColor=FFFFFF&fontAlignY=38&animation=fadeIn&desc=Seguridad%20Informatica%20//%20Auditoria%20%26%20Hardening&descSize=18&descAlignY=58" width="100%" alt="banner" />
+# Proyecto Unidad 2 — Seguridad Informática
+### Auditoría y Hardening: Redes Inalámbricas, MITM, Criptografía y Seguridad Web
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=26&duration=2800&pause=900&color=00FF9C&center=true&vCenter=true&width=820&height=80&lines=Auditoria+de+Redes+Inalambricas;Capturando+handshakes+WPA2+%2F+WPA3;WEP+%E2%86%92+WPA2+%E2%86%92+WPA3;Hardening+%26+Pentesting+en+laboratorio+propio" alt="typing banner" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=26&duration=2800&pause=900&color=00FF9C&center=true&vCenter=true&width=820&height=80&lines=Auditoria+de+Redes+Inalambricas;MITM+%2B+Criptografia+en+transito;Seguridad+Web+%2F+OWASP+Top+10;Explotacion+controlada+%26+Remediacion" alt="typing banner" />
 
 <br>
 
-![Estado](https://img.shields.io/badge/estado-en_desarrollo-00FF9C?style=for-the-badge)
+![Estado](https://img.shields.io/badge/estado-completado-00FF9C?style=for-the-badge)
 ![Kali](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
 ![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Laboratorio](https://img.shields.io/badge/Laboratorio-VM_aislada-0B3D2E?style=for-the-badge)
 
 </div>
@@ -16,7 +18,7 @@
 ---
 
 > ### Aviso ético y de alcance
-> **Todo** el trabajo ofensivo de este repositorio se ejecuta **exclusivamente sobre activos propios**: máquinas virtuales, contenedores y una red inalámbrica de laboratorio levantada por mí. **No se ataca ningún dispositivo de terceros ni red no autorizada.** Este proyecto es un ejercicio académico de la asignatura de Seguridad Informática.
+> **Todo** el trabajo ofensivo de este repositorio se ejecutó **exclusivamente sobre activos propios**: máquinas virtuales, contenedores y una red inalámbrica de laboratorio levantada por mí. **No se atacó ningún dispositivo de terceros ni red no autorizada.** Este proyecto es un ejercicio académico de la asignatura de Seguridad Informática.
 
 ---
 
@@ -26,26 +28,16 @@ Auditoría de seguridad de extremo a extremo bajo un enfoque de **explotación c
 
 | # | Ejercicio | Estado |
 |---|-----------|--------|
-| 1 | Auditoría y hardening de red inalámbrica | **En curso** |
-| 2 | MITM, cifrado y defensa en tránsito | Pendiente |
-| 3 | Seguridad en el desarrollo web (OWASP Top 10) | Pendiente |
-| 4 | Informe técnico de auditoría | Pendiente |
+| 1 | Auditoría y hardening de red inalámbrica | ✅ Completado |
+| 2 | MITM, cifrado y defensa en tránsito | ✅ Completado |
+| 3 | Seguridad en el desarrollo web (OWASP Top 10) | ✅ Completado |
+| 4 | Informe técnico de auditoría | ✅ Completado |
 
 ---
 
-<div align="center">
+## Ejercicio 1 — Red Inalámbrica
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=39FF14&center=true&vCenter=true&width=640&height=50&lines=FASE+01+//+Auditoria+de+Red+Inalambrica" alt="fase 01" />
-
-</div>
-
-## Ejercicio 1 — Auditoría y Hardening de Red Inalámbrica
-
-> Actualmente implementando este ejercicio dentro de una máquina virtual.
-
-### Entorno de laboratorio
-
-Todo corre **dentro de Kali Linux**, sin hardware WiFi físico: se emulan radios inalámbricas por software con el módulo del kernel **`mac80211_hwsim`**. Esto crea interfaces `wlanX` virtuales capaces de operar en modo monitor, inyectar tráfico y completar el 4-way handshake — un entorno totalmente propio, aislado y reproducible.
+Laboratorio inalámbrico levantado **dentro de Kali Linux**, sin hardware WiFi físico, emulando radios por software con el módulo del kernel **`mac80211_hwsim`**.
 
 ```
 ┌─────────────────────────────────────────────┐
@@ -60,37 +52,65 @@ Todo corre **dentro de Kali Linux**, sin hardware WiFi físico: se emulan radios
 └─────────────────────────────────────────────┘
 ```
 
-### Roadmap del Ejercicio 1
+- [x] AP propio WPA2-PSK con clave débil de prueba
+- [x] Captura del handshake (deauth controlado + verificación)
+- [x] Ataque de diccionario y medición de tiempos por complejidad
+- [x] Comparativa técnica **WEP vs WPA2 (KRACK) vs WPA3 (SAE)**
+- [x] Hardening: **WPA3-SAE + PMF (802.11w) + AP isolation**
+- [x] Evidencia (capturas, logs, tiempos)
 
-- [ ] Montar punto de acceso propio (WPA2-PSK con clave débil de prueba)
-- [ ] Capturar el handshake WPA2/WPA3 (deauth controlado + verificación)
-- [ ] Ataque de diccionario / fuerza bruta y medición de tiempos por complejidad
-- [ ] Comparativa técnica **WEP vs WPA2 (KRACK) vs WPA3 (SAE/Dragonfly)**
-- [ ] Implementar ≥3 contramedidas de hardening y demostrar su efecto
-- [ ] Recopilar evidencia (capturas, logs, tiempos)
+**Evaluación de robustez — resistencia según complejidad de la clave:**
 
-### Vista previa de la sesión
+| Clave | Complejidad | Tiempo de crackeo | Resultado |
+|-------|-------------|-------------------|-----------|
+| `password123` | Débil | ~1 seg | 🔓 Encontrada |
+| `camila2010` | Media | ~17 min 50 s | 🔓 Encontrada |
+| `Zx7$Kp9Qm2v` | Fuerte | Agota el diccionario | 🔒 No encontrada |
 
-```console
-┌──(kali㉿kali)-[~/proyecto2-seguridad/ej1-wifi]
-└─$ sudo modprobe mac80211_hwsim radios=3
+---
 
-┌──(kali㉿kali)-[~/proyecto2-seguridad/ej1-wifi]
-└─$ iw dev | grep Interface
-        Interface wlan0
-        Interface wlan1
-        Interface wlan2
+## Ejercicio 2 — MITM, Cifrado y Defensa en Tránsito
 
-┌──(kali㉿kali)-[~/proyecto2-seguridad/ej1-wifi]
-└─$ sudo airodump-ng wlan2mon
- CH  6 ][ Elapsed: 12 s ][ WPA handshake: AA:BB:CC:DD:EE:FF
- BSSID              PWR  Beacons   ENC  CIPHER  AUTH  ESSID
- AA:BB:CC:DD:EE:FF  -31      142   WPA2  CCMP   PSK   LAB_INSEGURA
+Red IP aislada en Docker (`172.30.0.0/24`) con víctima, servidor y atacante.
 
-┌──(kali㉿kali)-[~/proyecto2-seguridad/ej1-wifi]
-└─$ aircrack-ng -w rockyou.txt captura-01.cap
- [00:00:03] Keys tested... KEY FOUND! [ password123 ]
-```
+- [x] **ARP spoofing** (arpspoof) entre víctima y servidor
+- [x] Interceptación de **credenciales HTTP en texto plano** (Wireshark)
+- [x] **Defensa con TLS**: el mismo tráfico, cifrado e ilegible
+- [x] Explicación de SSL stripping, certificado autofirmado y **HSTS**
+- [x] Justificación criptográfica del handshake TLS (intercambio de claves, cifrado simétrico, hash)
+
+| Escenario | ¿Interceptado? | Contenido visible |
+|-----------|:--:|-------------------|
+| HTTP | Sí | `usuario=admin&password=...` legible |
+| HTTPS (TLS) | Sí | `Application Data` cifrada e ilegible |
+
+---
+
+## Ejercicio 3 — Seguridad Web (OWASP Top 10)
+
+Aplicación vulnerable **OWASP DVWA** en Docker. Cada vulnerabilidad fue **explotada → remediada en el código → verificada**, con un **commit independiente por corrección**.
+
+| # | Vulnerabilidad | OWASP | CWE | Remediación |
+|---|----------------|-------|-----|-------------|
+| 1 | SQL Injection | A03 | CWE-89 | Consultas parametrizadas |
+| 2 | XSS Almacenado | A03 | CWE-79 | `htmlspecialchars()` |
+| 3 | Command Injection | A03 | CWE-78 | Validación IP + `escapeshellarg()` |
+| 4 | File Inclusion (LFI) | A05 | CWE-98 | Lista blanca de archivos |
+| 5 | Hashing MD5 | A02 | CWE-327 | `bcrypt` (`password_hash`) |
+
+> El código y las correcciones están en [`ej3-webapp/`](./ej3-webapp). El historial de commits muestra el estado vulnerable base y cada fix por separado.
+
+---
+
+## Ejercicio 4 — Informe Técnico de Auditoría
+
+Informe profesional de pentest (estilo **PTES / OWASP Testing Guide**) que consolida los hallazgos:
+
+- Resumen ejecutivo (no técnico)
+- Alcance y metodología
+- Hallazgos detallados con **severidad CVSS** y pasos de reproducción
+- Mapeo a **MITRE ATT&CK** (T1557, T1110, T1190, T1040)
+- Recomendaciones de remediación priorizadas
 
 ---
 
@@ -99,10 +119,9 @@ Todo corre **dentro de Kali Linux**, sin hardware WiFi físico: se emulan radios
 | Categoría | Herramientas |
 |-----------|--------------|
 | Sistema | Kali Linux (en VM) |
-| Radios virtuales | `mac80211_hwsim` |
-| Punto de acceso | `hostapd`, `dnsmasq` |
-| Captura / ataque | Aircrack-ng (`airodump-ng`, `aireplay-ng`, `aircrack-ng`) |
-| Análisis | Wireshark / `tshark` |
+| Red inalámbrica | `mac80211_hwsim`, `hostapd`, `wpa_supplicant`, Aircrack-ng |
+| MITM / tránsito | `arpspoof`, Ettercap, `tcpdump`, Wireshark, OpenSSL |
+| Seguridad web | Docker, OWASP DVWA, John the Ripper |
 | Control de versiones | Git |
 
 ---
@@ -110,19 +129,23 @@ Todo corre **dentro de Kali Linux**, sin hardware WiFi físico: se emulan radios
 ## Estructura del repositorio
 
 ```
-proyecto2-seguridad/
+Proyecto-2-seguridad/
 ├── README.md
-├── ej1-wifi/          <- en desarrollo
-├── ej2-mitm/
-├── ej3-webapp/
-└── ej4-informe/
+├── ej3-webapp/        <- codigo DVWA + remediaciones (commits por fix)
+└── ...                <- evidencias e informe tecnico
 ```
 
 ---
 
 ## Autor
 
-**Juan Cristóbal Machuca Araya** — Ingeniería en Computación, Universidad de Talca
+**Juan Machuca Araya** — Ingeniería en Computación, Universidad de Talca
 Asignatura: Seguridad Informática · Prof. Ricardo Pérez
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00FF9C,100:0d1117&height=120&section=footer&text=Auditar%20para%20proteger%20//%20Romper%20para%20entender&fontSize=18&fontColor=FFFFFF&fontAlignY=70&animation=twinkling" width="100%" alt="footer" />
+---
+
+<div align="center">
+
+**Auditar para proteger · Romper para entender**
+
+</div>
