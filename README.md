@@ -17,6 +17,18 @@
 
 ---
 
+## Video
+
+<div align="center">
+
+[![Ver la demostración del proyecto en YouTube](https://img.youtube.com/vi/GjeZ0otByUI/hqdefault.jpg)](https://youtu.be/GjeZ0otByUI)
+
+**[▶ Ver el video completo de la auditoría](https://youtu.be/GjeZ0otByUI)**
+
+</div>
+
+---
+
 > ### Aviso ético y de alcance
 > **Todo** el trabajo ofensivo de este repositorio se ejecutó **exclusivamente sobre activos propios**: máquinas virtuales, contenedores y una red inalámbrica de laboratorio levantada por mí. **No se atacó ningún dispositivo de terceros ni red no autorizada.** Este proyecto es un ejercicio académico de la asignatura de Seguridad Informática.
 
