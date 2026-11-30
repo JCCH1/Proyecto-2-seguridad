@@ -1,24 +1,16 @@
 <?php
-
 if( isset( $_REQUEST[ 'Submit' ] ) ) {
-	// Get input
-	$id = $_REQUEST[ 'id' ];
-
-	// Check database
-	$query  = "SELECT first_name, last_name FROM users WHERE user_id = '$id';";
-	$result = mysqli_query($GLOBALS["___mysqli_ston"],  $query ) or die( '<pre>' . ((is_object($GLOBALS["___mysqli_ston"])) ? mysqli_error($GLOBALS["___mysqli_ston"]) : (($___mysqli_res = mysqli_connect_error()) ? $___mysqli_res : false)) . '</pre>' );
-
-	// Get results
-	while( $row = mysqli_fetch_assoc( $result ) ) {
-		// Get values
-		$first = $row["first_name"];
-		$last  = $row["last_name"];
-
-		// Feedback for end user
-		$html .= "<pre>ID: {$id}<br />First name: {$first}<br />Surname: {$last}</pre>";
-	}
-
-	mysqli_close($GLOBALS["___mysqli_ston"]);
+$id = $_REQUEST[ 'id' ];
+$stmt = mysqli_prepare( $GLOBALS["___mysqli_ston"], "SELECT first_name, last_name FROM users WHERE user_id = ?" );
+mysqli_stmt_bind_param( $stmt, "i", $id );
+mysqli_stmt_execute( $stmt );
+$result = mysqli_stmt_get_result( $stmt );
+while( $row = mysqli_fetch_assoc( $result ) ) {
+$first = $row["first_name"];
+$last  = $row["last_name"];
+echo "<pre>ID: " . htmlspecialchars( $id ) . "<br />First name: " . htmlspecialchars( $first ) . "<br />Surname: " . htmlspecialchars( $last ) . "</pre>";
 }
-
+mysqli_stmt_close( $stmt );
+mysqli_close( $GLOBALS["___mysqli_ston"] );
+}
 ?>
